@@ -44,3 +44,20 @@ Prebuilt packages are available under [Releases](https://github.com/pitt-strickl
 > ```
 > xattr -dr com.apple.quarantine mcft-macos-x64-vX.Y.tar.gz
 > ```
+
+## Python Web Viewer (Prototype)
+The `webapp` folder contains a lightweight FastAPI server and browser viewer for the sample data files.
+
+> **Note**: This viewer uses a simplified projection (sagittal averaging) and does **not** implement the full MATLAB flatmap algorithm. The original flattening logic remains in `main/projects/pCerebellumFlatmap/FlatmapGenerator.m` and `main/projects/pCerebellumFlatmap/CerebellumFlatmapGenerator.m`.
+
+### Setup
+```bash
+pip install -r webapp/requirements.txt
+```
+
+### Run
+```bash
+python webapp/app.py
+```
+
+Then open `http://localhost:8000/` in your browser.
